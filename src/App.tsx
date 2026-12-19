@@ -442,6 +442,7 @@ export function App() {
     const duration = 2200;
     const startTime = performance.now();
     let frameId: number;
+    let exitTimer: number | undefined;
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
@@ -452,12 +453,15 @@ export function App() {
       if (t < 1) {
         frameId = requestAnimationFrame(tick);
       } else {
-        window.setTimeout(() => setIsLoading(false), 260);
+        exitTimer = window.setTimeout(() => setIsLoading(false), 260);
       }
     };
 
     frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    return () => {
+      cancelAnimationFrame(frameId);
+      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -520,9 +524,12 @@ export function App() {
   };
 
   return (
-    <div className="app">
+    <div className={`app ${!isLoading ? 'is-ready' : ''}`}>
       {/* Loading Phase Overlay */}
-      <div className={`preloader ${!isLoading ? 'fade-out' : ''}`} aria-hidden={!isLoading}>
+      <div
+        className={`preloader ${progress >= 99.5 ? 'is-complete' : ''} ${!isLoading ? 'fade-out' : ''}`}
+        aria-hidden={!isLoading}
+      >
         <div className="preloader-logo-wrap">
           <PreloaderLogo progress={progress} />
         </div>
