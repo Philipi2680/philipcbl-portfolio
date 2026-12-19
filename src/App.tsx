@@ -197,7 +197,7 @@ const SKILL_CATEGORIES = [
 
 function PreloaderLogo({ progress }: { progress: number }) {
   const drawRatio = Math.min(progress / 85, 1);
-  const fillOpacity = Math.max(0, Math.min((progress - 65) / 35, 0.16));
+  const fillOpacity = Math.max(0, Math.min((progress - 65) / 35, 0.9));
   const pathLength = 1550;
 
   return (
